@@ -1,0 +1,446 @@
+{
+  "name": "Meta Ads Creative Watch to Slack and Notion",
+  "nodes": [
+    {
+      "id": "06441000-414b-4ded-a9d8-000000000001",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "06441000-414b-4ded-a9d8-000000000002",
+      "name": "Run Manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "06441000-414b-4ded-a9d8-000000000003",
+      "name": "Configure",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        100
+      ],
+      "parameters": {
+        "jsCode": "const config = {\n  \"actorInput\": {\n    \"advertiserNames\": [\n      \"https://www.facebook.com/Gymshark/\"\n    ],\n    \"country\": \"US\",\n    \"maxAdsPerAdvertiser\": 15,\n    \"trackChanges\": false,\n    \"includeSummaryRows\": false\n  },\n  \"slackChannelId\": \"\",\n  \"notionDataSourceId\": \"\",\n  \"notionTitleProperty\": \"Name\"\n};\nif (!/^[CGD][A-Z0-9]+$/.test(config.slackChannelId) || !/^(?:[0-9a-f]{32}|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$/i.test(config.notionDataSourceId) || !config.notionTitleProperty.trim()) {\n  throw new Error('Set the Slack channel ID and Notion data source ID/title property in Configure.');\n}\nreturn [{ json: config }];"
+      }
+    },
+    {
+      "id": "06441000-414b-4ded-a9d8-000000000004",
+      "name": "Start Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        100
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/deepmine~meta-ad-monitor/runs?timeout=240&maxTotalChargeUsd=0.25",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.actorInput) }}",
+        "options": {
+          "timeout": 20000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "06441000-414b-4ded-a9d8-000000000006",
+      "name": "Run Still Active?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "06441000-414b-4ded-a9d8-000000000005",
+              "leftValue": "={{ ['READY', 'RUNNING', 'TIMING-OUT', 'ABORTING'].includes($json.data.status) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "06441000-414b-4ded-a9d8-000000000008",
+      "name": "Wait 15 Seconds",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        920,
+        -60
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 15,
+        "unit": "seconds"
+      },
+      "webhookId": "06441000-414b-4ded-a9d8-000000000007"
+    },
+    {
+      "id": "06441000-414b-4ded-a9d8-000000000009",
+      "name": "Get Run Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1140,
+        -60
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "url": "=https://api.apify.com/v2/actor-runs/{{ encodeURIComponent($json.data.id) }}",
+        "options": {
+          "timeout": 20000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500
+    },
+    {
+      "id": "06441000-414b-4ded-a9d8-000000000010",
+      "name": "Check Actor Success",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        180
+      ],
+      "parameters": {
+        "jsCode": "const run = $input.first().json.data;\nif (run?.status !== 'SUCCEEDED' || !run.defaultDatasetId) {\n  throw new Error('Apify run did not succeed: ' + (run?.status ?? 'unknown'));\n}\nreturn [{ json: { datasetId: run.defaultDatasetId } }];"
+      }
+    },
+    {
+      "id": "06441000-414b-4ded-a9d8-000000000011",
+      "name": "Read Dataset",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1170,
+        180
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "url": "=https://api.apify.com/v2/datasets/{{ encodeURIComponent($json.datasetId) }}/items?format=json&clean=true",
+        "options": {
+          "timeout": 20000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500
+    },
+    {
+      "id": "06441000-414b-4ded-a9d8-000000000012",
+      "name": "Prepare Creative Alerts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1400,
+        180
+      ],
+      "parameters": {
+        "jsCode": "const rows = $input.first().json.body;\nif (!Array.isArray(rows)) throw new Error('Expected an array of dataset rows.');\nconst text = (value, max) => typeof value === 'string' ? Array.from(value.trim()).slice(0, max).join('') : '';\nconst link = value => typeof value === 'string' && /^https?:\\/\\/[^\\s]+$/i.test(value.trim()) ? value.trim() : '';\nconst id = value => (typeof value === 'string' || Number.isSafeInteger(value)) && /^[0-9]+$/.test(String(value)) ? String(value) : '';\nconst settings = $('Configure').first().json;\nconst state = $getWorkflowStaticData('global');\nconst delivered = state.deliveredAdIds ?? {};\nconst seen = new Set();\nconst results = [];\nconst rich = content => ({ type: 'text', text: { content } });\nconst paragraph = line => ({ type: 'paragraph', paragraph: { rich_text: [rich(line)] } });\nfor (const row of rows) {\n  if (row?.rowType !== 'ad') continue;\n  const adId = id(row.adArchiveId);\n  if (!adId || Object.hasOwn(delivered, adId) || seen.has(adId)) continue;\n  seen.add(adId);\n  const advertiser = text(row.pageName, 180) || text(row.advertiser, 180) || 'Advertiser';\n  const source = 'https://www.facebook.com/ads/library/?id=' + adId;\n  const lines = [\n    text(row.headline, 240),\n    text(row.body, 900),\n    'Ad Library: ' + source,\n    ...[['Landing page', row.linkUrl], ['Image', row.imageUrl], ['Video', row.videoUrl]]\n      .flatMap(([label, value]) => link(value) ? [label + ': ' + link(value)] : []),\n  ].filter(Boolean);\n  results.push({ json: {\n    adId,\n    slack: {\n      channel: settings.slackChannelId, text: [advertiser, ...lines].join('\\n'),\n      mrkdwn: false, unfurl_links: false, unfurl_media: false, link_names: false,\n    },\n    notion: {\n      parent: { type: 'data_source_id', data_source_id: settings.notionDataSourceId },\n      properties: { [settings.notionTitleProperty]: { type: 'title', title: [rich(advertiser + ' · ' + adId)] } },\n      children: lines.flatMap(line => {\n        const points = Array.from(line);\n        const blocks = [];\n        for (let i = 0; i < points.length; i += 900) blocks.push(paragraph(points.slice(i, i + 900).join('')));\n        return blocks;\n      }),\n    },\n  } });\n}\nreturn results;"
+      }
+    },
+    {
+      "id": "06441000-414b-4ded-a9d8-000000000013",
+      "name": "Create Notion Pages",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1640,
+        180
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "method": "POST",
+        "url": "https://api.notion.com/v1/pages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Notion-Version",
+              "value": "2025-09-03"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.notion) }}",
+        "options": {
+          "timeout": 20000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 400
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "06441000-414b-4ded-a9d8-000000000014",
+      "name": "Send Slack Alerts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1870,
+        180
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "method": "POST",
+        "url": "https://slack.com/api/chat.postMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Prepare Creative Alerts').item.json.slack) }}",
+        "options": {
+          "timeout": 20000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1100
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "06441000-414b-4ded-a9d8-000000000015",
+      "name": "Remember Delivered Ads",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2100,
+        180
+      ],
+      "parameters": {
+        "jsCode": "const alerts = $('Prepare Creative Alerts').all();\nconst receipts = $input.all();\nif (receipts.length !== alerts.length || receipts.some(({ json }) => json.ok !== true)) {\n  throw new Error('Slack did not acknowledge every alert. Check the execution before retrying.');\n}\nconst state = $getWorkflowStaticData('global');\nstate.deliveredAdIds ??= {};\nconst completedAt = new Date().toISOString();\nfor (const alert of alerts) state.deliveredAdIds[alert.json.adId] = completedAt;\nreturn [{ json: { delivered: alerts.length } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Daily Schedule": {
+      "main": [
+        [
+          {
+            "node": "Configure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Manually": {
+      "main": [
+        [
+          {
+            "node": "Configure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure": {
+      "main": [
+        [
+          {
+            "node": "Start Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Actor": {
+      "main": [
+        [
+          {
+            "node": "Run Still Active?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Still Active?": {
+      "main": [
+        [
+          {
+            "node": "Wait 15 Seconds",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check Actor Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 15 Seconds": {
+      "main": [
+        [
+          {
+            "node": "Get Run Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Run Status": {
+      "main": [
+        [
+          {
+            "node": "Run Still Active?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Actor Success": {
+      "main": [
+        [
+          {
+            "node": "Read Dataset",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Dataset": {
+      "main": [
+        [
+          {
+            "node": "Prepare Creative Alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Creative Alerts": {
+      "main": [
+        [
+          {
+            "node": "Create Notion Pages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Notion Pages": {
+      "main": [
+        [
+          {
+            "node": "Send Slack Alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Slack Alerts": {
+      "main": [
+        [
+          {
+            "node": "Remember Delivered Ads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC",
+    "executionTimeout": 420
+  },
+  "active": false,
+  "pinData": {}
+}

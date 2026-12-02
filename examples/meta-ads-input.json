@@ -1,0 +1,7 @@
+{
+  "searchQueries": ["running shoes"],
+  "country": "US",
+  "maxAdsPerQuery": 10,
+  "activeStatus": "active",
+  "includeAdDetails": false
+}

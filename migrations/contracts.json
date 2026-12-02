@@ -1,0 +1,13 @@
+{
+  "deepmine/meta-ad-library": {
+    "startUrls": {"type": "array", "items": {"type": "string"}},
+    "maxAdsPerQuery": {"type": "integer", "minimum": 0},
+    "activeStatus": {"type": "string", "enum": ["active", "inactive", "all"]},
+    "sortBy": {"type": "string", "enum": ["impressions", "recent"]},
+    "country": {"type": "string"},
+    "includeAdDetails": {"type": "boolean"},
+    "includeAboutPage": {"type": "boolean"},
+    "dateFrom": {"type": "string"},
+    "dateTo": {"type": "string"}
+  }
+}
