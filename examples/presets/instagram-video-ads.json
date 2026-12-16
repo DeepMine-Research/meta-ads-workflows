@@ -1,0 +1,11 @@
+{
+  "searchQueries": [
+    "running shoes"
+  ],
+  "country": "US",
+  "mediaType": "video",
+  "publisherPlatforms": [
+    "instagram"
+  ],
+  "maxAdsPerQuery": 25
+}

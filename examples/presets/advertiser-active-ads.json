@@ -1,0 +1,9 @@
+{
+  "advertisers": [
+    "15087023444"
+  ],
+  "country": "US",
+  "activeStatus": "active",
+  "maxAdsPerQuery": 25,
+  "includeAdDetails": true
+}
