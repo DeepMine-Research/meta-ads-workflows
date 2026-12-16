@@ -25,11 +25,11 @@ USD per 1,000 delivered ads as checked December 2, 2026. These are base ad price
 
 | Apify tier | [DeepMine Meta Ad Library](https://apify.com/deepmine/meta-ad-library/pricing) | [Apify Facebook Ads Library Scraper](https://apify.com/apify/facebook-ads-scraper/pricing) | [Curious Coder](https://apify.com/curious_coder/facebook-ads-library-scraper/pricing) |
 | --- | ---: | ---: | ---: |
-| Free | $0.55 | $5.80 | $0.75 |
-| Bronze | $0.45 | $5.00 | $0.75 |
-| Silver | $0.39 | $4.20 | $0.75 |
-| Gold | $0.29 | $3.40 | $0.75 |
-| Platinum | $0.29 | $2.10 | $0.75 |
-| Diamond | $0.29 | $1.00 | $0.75 |
+| Free | $0.13 | $5.80 | $0.75 |
+| Bronze | $0.13 | $5.00 | $0.75 |
+| Silver | $0.11 | $4.20 | $0.75 |
+| Gold | $0.10 | $3.40 | $0.75 |
+| Platinum | $0.10 | $2.10 | $0.75 |
+| Diamond | $0.10 | $1.00 | $0.75 |
 
 Curious Coder also lists a $0.00005 start event, charged once per GB of Actor memory with at least one event. The other two listings did not declare a start event. Apify's optional commerce enrichment charges separately per product URL, including multiple URLs from one ad. At the Free tier this adds $5.70 per 1,000 product URLs. Advertiser lead rows are a different billing unit and are outside this comparison.
