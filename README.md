@@ -19,11 +19,9 @@ Each row shows a starting point for the linked Actor's input form. Choose a coun
 | [deepmine/meta-ad-monitor](https://apify.com/deepmine/meta-ad-monitor/input-schema) | Scheduled comparisons for known advertisers | `advertiserNames`, `maxAdsPerAdvertiser`, `trackChanges` |
 | [deepmine/meta-ad-spy](https://apify.com/deepmine/meta-ad-spy/input-schema) | Competitor research with optional creative variants | `advertisers` or `searchQueries`; `includeVariants` |
 | [deepmine/facebook-ad-leads](https://apify.com/deepmine/facebook-ad-leads/input-schema) | Active advertisers and public business contact leads | `searchQueries`, `minActiveAds`, `maxAdvertisers` |
-| [deepmine/facebook-ads-monitor](https://apify.com/deepmine/facebook-ads-monitor/input-schema) | Monitor a keyword or a list of advertiser URLs | `advertisers` or `searchQueries`; set `onlyNewAds` explicitly |
+| [deepmine/meta-ad-library](https://apify.com/deepmine/meta-ad-library/input-schema) | Monitor keywords, brand terms, or advertiser URLs for ads new since the last run | `advertisers` or `searchQueries`; `onlyNewAds: true` on a schedule |
 | [deepmine/facebook-video-ads](https://apify.com/deepmine/facebook-video-ads/input-schema) | Video creatives and their source URLs | `searchQueries` or `advertisers`; `mediaType: "video"` |
-| [deepmine/instagram-ads-scraper](https://apify.com/deepmine/instagram-ads-scraper/input-schema) | Instagram ads by keyword or advertiser profile | `searchQueries` or `advertisers`; `maxAdsPerQuery` |
-| [deepmine/meta-ad-saturation-tracker](https://apify.com/deepmine/meta-ad-saturation-tracker/input-schema) | Track activity around a category or keyword | `searchQueries`, `country`, `minDeltaWindowMinutes` |
-| [deepmine/meta-brand-mention-monitor](https://apify.com/deepmine/meta-brand-mention-monitor/input-schema) | Track ads mentioning a brand or product | `brandTerms`, `country`, `trackChanges` |
+| [deepmine/meta-ad-library](https://apify.com/deepmine/meta-ad-library/input-schema) | Instagram ads by keyword or advertiser profile | `searchQueries` or `advertisers` (Instagram @handles work); `publisherPlatforms: ["instagram"]` |
 
 A country selects where the ad ran; it does not establish where the advertiser is based. Media, landing URLs, and transparency fields can be missing. Preserve the Ad Library ID as text, keep its source link, and treat a missing field as unknown. Media URLs may expire.
 

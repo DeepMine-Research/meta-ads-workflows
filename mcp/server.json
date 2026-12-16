@@ -2,7 +2,7 @@
   "mcpServers": {
     "meta-ads": {
       "type": "http",
-      "url": "https://mcp.apify.com/?tools=fetch-actor-details,get-dataset-items,deepmine/meta-ad-library,deepmine/meta-ad-monitor,deepmine/meta-ad-spy,deepmine/facebook-ad-leads,deepmine/facebook-ads-monitor,deepmine/facebook-video-ads,deepmine/instagram-ads-scraper,deepmine/meta-ad-saturation-tracker,deepmine/meta-brand-mention-monitor"
+      "url": "https://mcp.apify.com/?tools=fetch-actor-details,get-dataset-items,deepmine/meta-ad-library,deepmine/meta-ad-monitor,deepmine/meta-ad-spy,deepmine/facebook-ad-leads,deepmine/facebook-video-ads"
     }
   }
 }
