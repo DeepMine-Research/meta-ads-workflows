@@ -53,4 +53,4 @@ python3 migrations/convert_input.py apify-facebook-ads saved-input.json
 
 If existing consumers use `adArchiveID`, compare it with the target's `adArchiveId`. Keep the ID as text and verify any nested creative fields your code reads.
 
-At Free tier, 1,000 base ad events are **$5.80** on Apify and **$0.55** on DeepMine. At Bronze, the same event count is **$5.00** and **$0.45**, respectively. These amounts exclude optional commerce enrichment. See [all tiers and billing details](README.md#published-event-prices).
+At Free tier, 1,000 base ad events are **$5.80** on Apify and **$0.13** on DeepMine. At Bronze, the same event count is **$5.00** and **$0.13**, respectively. These amounts exclude optional commerce enrichment. See [all tiers and billing details](README.md#published-event-prices).

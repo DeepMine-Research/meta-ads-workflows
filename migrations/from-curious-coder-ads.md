@@ -44,4 +44,4 @@ node migrations/convert_input.mjs curious-coder-ads saved-input.json
 
 Only public Facebook Page and Ad Library URLs are accepted by the converter. Replace share links with the original Page or Ad Library URL. Compare a small set of IDs and any detail fields your export depends on before switching.
 
-At Free tier, 1,000 base ad events are **$0.75** on Curious Coder, **$0.55** on DeepMine, and **$5.80** on Apify's Facebook Ads Library Scraper. Curious Coder also lists a memory-based start event. See [all tiers and billing details](README.md#published-event-prices).
+At Free tier, 1,000 base ad events are **$0.75** on Curious Coder, **$0.13** on DeepMine, and **$5.80** on Apify's Facebook Ads Library Scraper. Curious Coder also lists a memory-based start event. See [all tiers and billing details](README.md#published-event-prices).

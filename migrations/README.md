@@ -21,7 +21,7 @@ Save the result and paste it into the [target Actor input form](https://apify.co
 
 ## Published event prices
 
-USD per 1,000 delivered ads as checked December 2, 2026. These are base ad prices for the same number of delivered ads; actual coverage and other billed events can differ. Check the linked listings for current terms.
+USD per 1,000 delivered ads as checked December 21, 2026. These are base ad prices for the same number of delivered ads; actual coverage and other billed events can differ. Platinum and Diamond prices of other Actors were last read on December 2, 2026, so check their pricing pages for those plans. Check the linked listings for current terms.
 
 | Apify tier | [DeepMine Meta Ad Library](https://apify.com/deepmine/meta-ad-library/pricing) | [Apify Facebook Ads Library Scraper](https://apify.com/apify/facebook-ads-scraper/pricing) | [Curious Coder](https://apify.com/curious_coder/facebook-ads-library-scraper/pricing) |
 | --- | ---: | ---: | ---: |

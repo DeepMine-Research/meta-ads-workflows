@@ -12,7 +12,7 @@ Move a saved Ads Library search, watch competitors' creatives, or send advertise
 ## Copy-paste quickstart
 
 <!-- price-sync: actor=deepmine/meta-ad-library -->
-**Price, checked December 15, 2026:** [Meta Ad Library](https://apify.com/deepmine/meta-ad-library) costs $0.13 on Free and $0.10 on Business per 1,000 ads, with no start fee.
+**Price, checked December 21, 2026:** [Meta Ad Library](https://apify.com/deepmine/meta-ad-library) costs $0.13 on Free and $0.10 on Business per 1,000 ads, with no start fee.
 
 Each snippet runs it by its permanent Actor ID, `wzZZyjZ3cBiGxpCix`, which stays the same even if the Actor is renamed. `maxTotalChargeUsd` stops the run at $0.05, well above what this small test costs.
 
