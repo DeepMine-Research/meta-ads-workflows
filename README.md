@@ -1,5 +1,36 @@
 # Meta Ads Library workflows
 
+## Switch from Apify's Facebook Ads Scraper in 10 seconds
+
+**From $0.10/1K Meta ads, all-in, $0 start, no login. 34x cheaper than the most used Facebook ads library scraper on Apify.** Across the three jobs below the gap is 9x to 34x. For the first row, change one Actor ID and keep your input:
+
+```diff
+- run = client.actor("apify/facebook-ads-scraper").call(run_input=run_input)
++ run = client.actor("deepmine/meta-ad-library").call(run_input=run_input)
+```
+
+| Job | You use today | Preternix Actor | Starter | Business | Cheaper |
+| --- | --- | --- | ---: | ---: | ---: |
+| Ad Library search | `apify/facebook-ads-scraper` | [`deepmine/meta-ad-library`](https://apify.com/deepmine/meta-ad-library) | $5.00 to **$0.13** | $3.40 to **$0.10** | **34x** |
+| Watching known advertisers | `apify/facebook-ads-scraper` | [`deepmine/meta-ad-monitor`](https://apify.com/deepmine/meta-ad-monitor) | $5.00 to **$0.49** | $3.40 to **$0.37** | **9x** |
+| Video ads with video links | `apify/facebook-ads-scraper` | [`deepmine/facebook-video-ads`](https://apify.com/deepmine/facebook-video-ads) | $5.00 to **$0.45** | $3.40 to **$0.34** | **10x** |
+
+USD per 1,000 results, Apify Store list prices checked December 22, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down. Start fees and add-ons of the other Actors are left out.
+
+**Input mapping, first row:** `startUrls`, `resultsLimit`, `isDetailsPerAd`, `activeStatus`, `sorting` and the date filters are read as they are. Ad details are in the price. Not offered: product prices from the advertiser's store.
+
+What you pay on each plan, with a $0 start fee:
+
+| Preternix price per 1,000 | Free | Starter | Scale | Business |
+| --- | ---: | ---: | ---: | ---: |
+| `deepmine/meta-ad-library` (ads) | $0.13 | $0.13 | $0.11 | $0.10 |
+| `deepmine/meta-ad-monitor` (ads) | $0.49 | $0.49 | $0.42 | $0.37 |
+| `deepmine/facebook-video-ads` (ads) | $0.45 | $0.45 | $0.39 | $0.34 |
+
+You need an Apify account and token to run the Actors. The other rows can use different field names, so check the [input guides](migrations/README.md) before you switch them.
+
+**Ready to import:** [n8n](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/n8n/meta-ads.json), [Make](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/make/meta-ads.json) and [MCP](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/mcp/meta-ads.json) files for this job, the [switch guide](https://preternix.com/switch/facebook-meta/) on [preternix.com](https://preternix.com), or [all templates](https://preternix.com/templates/).
+
 Move a saved Ads Library search, watch competitors' creatives, or send advertiser leads to your team. This kit uses public Meta Ads Library data through DeepMine Actors on Apify. It includes local migration tools, two n8n templates, API quickstarts, and an MCP setup.
 
 | I want to | Use |
@@ -9,10 +40,12 @@ Move a saved Ads Library search, watch competitors' creatives, or send advertise
 | Read ad rows from Python or Node.js | [API quickstarts](examples/README.md) |
 | Use Meta Ads tools from an agent | [MCP setup](mcp/README.md) and [Claude skill](.claude/skills/preternix-meta-ads/SKILL.md) |
 
+> **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
+
 ## Copy-paste quickstart
 
 <!-- price-sync: actor=deepmine/meta-ad-library -->
-**Price, checked December 21, 2026:** [Meta Ad Library](https://apify.com/deepmine/meta-ad-library) costs $0.13 on Free and $0.10 on Business per 1,000 ads, with no start fee.
+**Price, checked December 22, 2026:** [Meta Ad Library](https://apify.com/deepmine/meta-ad-library) costs $0.13 on Free and $0.10 on Business per 1,000 ads, with no start fee.
 
 Each snippet runs it by its permanent Actor ID, `wzZZyjZ3cBiGxpCix`, which stays the same even if the Actor is renamed. `maxTotalChargeUsd` stops the run at $0.05, well above what this small test costs.
 
